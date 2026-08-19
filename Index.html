@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Shariq | Experience Designer</title>
+  <meta name="description" content="Portfolio of MD Shariq — Experience Designer, Assistant Professor, and Researcher specializing in UX/UI, Spatial Intelligence, and Interaction Design.">
+
+  <!-- Google Fonts: Playfair Display for Headings, Material Symbols Strictly for Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       UBER BASE DESIGN SYSTEM TOKENS & TYPOGRAPHY DEFINITION
+       ========================================================================== */
+    :root {
+      /* Base Colors (WCAG AAA Compliant Contrast) */
+      --base-black: #000000;
+      --base-white: #ffffff;
+      --base-gray-50: #f6f6f6;
+      --base-gray-100: #e2e2e2;
+      --base-gray-200: #cbcbcb;
+      --base-gray-500: #545454;
+      --base-gray-800: #1f1f1f;
+      --base-gray-900: #141414;
+      --base-accent: #ff4d00;
+      --base-accent-hover: #e04400;
+
+      /* Typography Stacks */
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-accent: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+      /* Spacing Scale */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-xxl: 64px;
+
+      /* Transition Timings (Product Tech Specs Style) */
+      --ease-uber: cubic-bezier(0.2, 0, 0, 1);
+      --transition-fast: 200ms var(--ease-uber);
+      --transition-smooth: 450ms var(--ease-uber);
+    }
+
+    /* ==========================================================================
+       RESET & ACCESSIBILITY DEFAULTS (WCAG AAA)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--base-black);
+      color: var(--base-white);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.6;
+      background-color: var(--base-black);
+      color: var(--base-gray-100);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Accessible Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: var(--base-white);
+      color: var(--base-black);
+      padding: 12px 20px;
+      font-family: var(--font-accent);
+      font-weight: 700;
+      z-index: 10000;
+      transition: top 0.2s ease;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 16px;
+      outline: 3px solid var(--base-accent);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--base-accent);
+      outline-offset: 4px;
+    }
+
+    /* ==========================================================================
+       BASE UI COMPONENTS & LAYOUT
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--base-gray-800);
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-family: var(--font-accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--base-white);
+      text-decoration: none;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-xl);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-accent);
+      color: var(--base-gray-200);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--base-white);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-xxl) var(--space-lg);
+    }
+
+    /* ==========================================================================
+       HERO SECTION WITH WEBGL FIRE & SNOWFALL
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+    }
+
+    #webgl-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    #snow-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Philosophy strictly positioned behind fire effect */
+    .hero-backdrop-philosophy {
+      position: absolute;
+      z-index: 1;
+      width: 100%;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      user-select: none;
+      padding: 0 var(--space-md);
+    }
+
+    .hero-backdrop-philosophy .philosophy-title {
+      font-family: var(--font-accent);
+      font-size: clamp(2.8rem, 10vw, 9.5rem);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.12);
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 var(--space-lg);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-accent);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--base-accent);
+      margin-bottom: var(--space-md);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--base-white);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--base-gray-200);
+      max-width: 680px;
+      margin: 0 auto var(--space-xl) auto;
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Base Uber Buttons */
+    .btn-base {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-primary {
+      background-color: var(--base-white);
+      color: var(--base-black);
+    }
+    .btn-primary:hover {
+      background-color: var(--base-accent);
+      color: var(--base-white);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--base-gray-800);
+      color: var(--base-white);
+    }
+    .btn-secondary:hover {
+      border-color: var(--base-white);
+      background-color: var(--base-gray-900);
+    }
+
+    /* ==========================================================================
+       SECTION HEADINGS & SPECS INTERACTION PATTERNS (MI.COM STYLE)
+       ========================================================================== */
+    .section-label {
+      font-family: var(--font-accent);
+      color: var(--base-accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--base-white);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* MI.com / Redmi 15 Pro Spec Grid Styling */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    @media (min-width: 840px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--base-gray-900);
+      border: 1px solid var(--base-gray-800);
+      padding: var(--space-xl);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color var(--transition-smooth), transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .project-card:hover {
+      border-color: var(--base-white);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.8);
+    }
+
+    .card-media {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+      background: var(--base-black);
+      border: 1px solid var(--base-gray-800);
+    }
+
+    .card-media picture, .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-smooth);
+    }
+
+    .project-card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .project-tag {
+      font-family: var(--font-accent);
+      font-size: 0.75rem;
+      color: var(--base-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--base-white);
+      margin-bottom: var(--space-sm);
+    }
+
+    .project-desc {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--base-gray-200);
+      margin-bottom: var(--space-lg);
+      flex-grow: 1;
+    }
+
+    /* Experience & Skill Matrix (Uber Base High-contrast Minimalist) */
+    .experience-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .exp-item {
+      border-left: 2px solid var(--base-gray-800);
+      padding: 0 0 var(--space-md) var(--space-xl);
+      position: relative;
+      transition: border-color var(--transition-fast);
+    }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      background: var(--base-gray-500);
+      border-radius: 50%;
+      transition: background var(--transition-fast);
+    }
+
+    .exp-item:hover {
+      border-color: var(--base-accent);
+    }
+
+    .exp-item:hover::before {
+      background: var(--base-accent);
+    }
+
+    .exp-role {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      color: var(--base-white);
+    }
+
+    .exp-meta {
+      font-family: var(--font-accent);
+      font-size: 0.85rem;
+      color: var(--base-accent);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skills-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .skill-chip {
+      background: var(--base-gray-900);
+      border: 1px solid var(--base-gray-800);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--base-white);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--base-gray-800);
+      padding: var(--space-xxl) var(--space-lg) var(--space-xl);
+      background: var(--base-black);
+    }
+
+    .footer-content {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--base-gray-200);
+      text-decoration: none;
+      margin-top: var(--space-xs);
+      font-family: var(--font-accent);
+      font-size: 0.95rem;
+    }
+
+    .contact-item:hover {
+      color: var(--base-white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accessible Skip Link (WCAG AAA) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo" aria-label="MD Shariq Homepage">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        MD Shariq
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" aria-label="Introduction and Design Philosophy">
+    <!-- Philosophy Text Rendered strictly Behind Fire Particles -->
+    <div class="hero-backdrop-philosophy" aria-hidden="true">
+      <div class="philosophy-title">Failure-Driven<br>Learning</div>
+    </div>
+
+    <!-- Interactive WebGL Fire Canvas -->
+    <canvas id="webgl-canvas" aria-label="WebGL dynamic fire particle background effect"></canvas>
+
+    <!-- Canvas Snowfall Layer Dropping from Above -->
+    <canvas id="snow-canvas" aria-label="Snowfall ambient effect"></canvas>
+
+    <div class="hero-content" id="main-content">
+      <p class="hero-tagline">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 1.1rem;">local_fire_department</span>
+        Experience Designer & Academic
+      </p>
+      <h1 class="hero-heading">Crafting Intuitive Spaces & Human Systems.</h1>
+      <p class="hero-sub">
+        Assistant Professor of UX/UI & Visual Communication. Focused on human-centered ergonomics, spatial intelligence, and monolithic structures.
+      </p>
+      <div class="hero-ctas">
+        <a href="#work" class="btn-base btn-primary">
+          Explore Research & Projects
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+        </a>
+        <a href="#contact" class="btn-base btn-secondary">
+          Get in Touch
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="work" class="container">
+    <p class="section-label">Selected Portfolio & Research</p>
+    <h2 class="section-heading">Engineered Interventions</h2>
+
+    <div class="projects-grid">
+      <!-- Project 1: IIT Bombay Research -->
+      <article class="project-card">
+        <div class="card-media">
+          <picture>
+            <source srcset="pexels-maxavans-5058624.webp" type="image/webp">
+            <img src="pexels-maxavans-5058624.jpg" alt="Landscape visual representation of compliant structure dynamics" loading="lazy">
+          </picture>
+        </div>
+        <p class="project-tag">IIT Bombay Research Conference 2026</p>
+        <h3 class="project-title">Reimagining Jaipur Foot</h3>
+        <p class="project-desc">
+          Authored <em>"Reimagining Jaipur Foot: Qualitative Insights forming Monolithic Compliant Structures"</em> presented at Emerge 2026. Addresses gait and weight deficiencies using a polymer-based compliant structure that mimics human musculature.
+        </p>
+        <div>
+          <span class="skill-chip"><span class="material-symbols-outlined">biotech</span> Compliant Mechanisms</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">accessibility_new</span> Biomechanics</span>
+        </div>
+      </article>
+
+      <!-- Project 2: Dissertation Mixed Reality -->
+      <article class="project-card">
+        <div class="card-media">
+          <picture>
+            <source srcset="pexels-maksgelatin-4596639.webp" type="image/webp">
+            <img src="pexels-maksgelatin-4596639.jpg" alt="Botanical stone architecture referencing spatial intelligence" loading="lazy">
+          </picture>
+        </div>
+        <p class="project-tag">Master of Design Dissertation</p>
+        <h3 class="project-title">Spatial Intelligence in Heritage</h3>
+        <p class="project-desc">
+          Developed an intelligent Mixed Reality application for on-site heritage analysis. Incorporated machine learning models to synthesize gesture-guided spatial navigation and experiential visualization.
+        </p>
+        <div>
+          <span class="skill-chip"><span class="material-symbols-outlined">view_in_ar</span> Mixed Reality</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">psychology</span> Machine Learning</span>
+        </div>
+      </article>
+
+      <!-- Project 3: Wayfinding Navigation -->
+      <article class="project-card">
+        <div class="card-media">
+          <picture>
+            <source srcset="pexels-maksgelatin-4596639.webp" type="image/webp">
+            <img src="pexels-maksgelatin-4596639.jpg" alt="Wayfinding navigation architecture study" loading="lazy">
+          </picture>
+        </div>
+        <p class="project-tag">Healthcare Service Design</p>
+        <h3 class="project-title">Kashi Netralaya Wayfinding</h3>
+        <p class="project-desc">
+          Comprehensive spatial wayfinding and cognitive navigation overhaul for Banaras Eye Hospital. Drastically simplified directional waypoints to minimize cognitive load on visually impaired patients.
+        </p>
+        <div>
+          <span class="skill-chip"><span class="material-symbols-outlined">explore</span> Spatial Design</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">visibility</span> Accessibility</span>
+        </div>
+      </article>
+
+      <!-- Project 4: Siemens Healthineers Workshop -->
+      <article class="project-card">
+        <div class="card-media">
+          <picture>
+            <source srcset="pexels-maxavans-5058624.webp" type="image/webp">
+            <img src="pexels-maxavans-5058624.jpg" alt="Siemens healthineers medical research environment" loading="lazy">
+          </picture>
+        </div>
+        <p class="project-tag">Innovation Think Tank</p>
+        <h3 class="project-title">Siemens Healthineers Solutions</h3>
+        <p class="project-desc">
+          Formulated healthcare design strategies led by Sultan Haider (Head of ITT, Siemens Healthineers). Conducted deep ethnographic field research to resolve high-friction hospital workflow bottlenecks.
+        </p>
+        <div>
+          <span class="skill-chip"><span class="material-symbols-outlined">medical_services</span> Clinical UX</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">groups</span> Ethnography</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience & Education Matrix -->
+  <section id="experience" class="container">
+    <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-xxl);">
+      <div>
+        <p class="section-label">Trajectory</p>
+        <h2 class="section-heading">Work History</h2>
+        <div class="experience-list">
+          <div class="exp-item">
+            <h3 class="exp-role">Assistant Professor (UX UI & Visual Communication)</h3>
+            <p class="exp-meta">CollegeDekho | ImaginXP • Assam Downtown University (Aug 2025 – Present)</p>
+            <p>Directs studio lectures across Design Thinking, UI Visualization, and Ethnography while anchoring course modules on project-based learning.</p>
+          </div>
+          <div class="exp-item">
+            <h3 class="exp-role">Design Consultant</h3>
+            <p class="exp-meta">Studio Eleven 0'4, New Delhi (Jun 2025 – Aug 2025)</p>
+            <p>Conducted human-centered spatial UX research and strategic framework synthesis for functional built environments.</p>
+          </div>
+          <div class="exp-item">
+            <h3 class="exp-role">Visual Designer</h3>
+            <p class="exp-meta">National School of Drama, New Delhi (Jan 2025 – Apr 2025)</p>
+            <p>Engineered comprehensive brand systems, environmental graphics, and visual event architectures.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="skills">
+        <p class="section-label">Capabilities</p>
+        <h2 class="section-heading">Skills & Tooling</h2>
+        <div class="skills-wrapper">
+          <span class="skill-chip"><span class="material-symbols-outlined">devices</span> Interaction Design</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">dataset</span> UX Research</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">architecture</span> Spatial Design</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">layers</span> Prototyping</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">hub</span> Communication Design</span>
+          <span class="skill-chip"><span class="material-symbols-outlined">category</span> Product Design</span>
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Framer</span>
+          <span class="skill-chip">SwiftUI</span>
+          <span class="skill-chip">Power BI</span>
+          <span class="skill-chip">Adobe Creative Cloud</span>
+          <span class="skill-chip">Miro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Direct Contact -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div>
+        <p class="section-label">MD Shariq</p>
+        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin: var(--space-xs) 0 var(--space-md) 0;">Let's build meaningful systems.</h2>
+        <p style="color: var(--base-gray-500); font-family: var(--font-accent); font-size: 0.85rem;">Master of Design & BFA (Applied Arts), Jamia Millia Islamia</p>
+      </div>
+      <div>
+        <a href="mailto:mshariq712@gmail.com" class="contact-item">
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          mshariq712@gmail.com
+        </a>
+        <a href="tel:+919811911168" class="contact-item">
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          +91 9811911168
+        </a>
+        <div class="contact-item">
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          New Delhi, India 110065
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       WEBGL FIRE OUTBREAK SHADER & CANVAS SNOW IMPLEMENTATION
+       ========================================================================== -->
+  <script>
+    // 1. WebGL Fire Outbreak Effect (Retained As-Is)
+    (function () {
+      const canvas = document.getElementById('webgl-canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+      if (!gl) {
+        console.warn('WebGL not supported, falling back gracefully.');
+        return;
+      }
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const vertexShaderSource = `
+        attribute vec2 position;
+        void main() {
+          gl_Position = vec4(position, 0.0, 1.0);
+        }
+      `;
+
+      const fragmentShaderSource = `
+        precision mediump float;
+        uniform vec2 u_resolution;
+        uniform float u_time;
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f*f*(3.0-2.0*f);
+          return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
+                     mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = p * 2.0;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 st = gl_FragCoord.xy / u_resolution.xy;
+          vec2 uv = st * 2.0 - 1.0;
+          uv.x *= u_resolution.x / u_resolution.y;
+
+          float t = u_time * 1.35;
+          vec2 q = vec2(fbm(uv + vec2(0.0, -t * 0.6)), fbm(uv + vec2(1.0, -t * 0.4)));
+          vec2 r = vec2(fbm(uv + 4.0 * q + vec2(1.7, 9.2) - t * 0.8), fbm(uv + 4.0 * q + vec2(8.3, 2.8) - t * 0.8));
+
+          float f = fbm(uv + 4.0 * r);
+
+          float fireIntensity = (1.0 - st.y * 1.1) * (f * 1.8);
+          fireIntensity = clamp(fireIntensity, 0.0, 1.0);
+
+          vec3 col = mix(vec3(0.0), vec3(0.9, 0.1, 0.0), smoothstep(0.1, 0.45, fireIntensity));
+          col = mix(col, vec3(1.0, 0.45, 0.0), smoothstep(0.45, 0.75, fireIntensity));
+          col = mix(col, vec3(1.0, 0.95, 0.4), smoothstep(0.75, 1.0, fireIntensity));
+
+          gl_FragColor = vec4(col, fireIntensity * 0.85);
+        }
+      `;
+
+      function createShader(gl, type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+      const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+      const program = gl.createProgram();
+      gl.attachShader(program, vertexShader);
+      gl.attachShader(program, fragmentShader);
+      gl.linkProgram(program);
+      gl.useProgram(program);
+
+      const positionBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1.0, -1.0,
+         1.0, -1.0,
+        -1.0,  1.0,
+        -1.0,  1.0,
+         1.0, -1.0,
+         1.0,  1.0,
+      ]), gl.STATIC_DRAW);
+
+      const posAttrLocation = gl.getAttribLocation(program, 'position');
+      gl.enableVertexAttribArray(posAttrLocation);
+      gl.vertexAttribPointer(posAttrLocation, 2, gl.FLOAT, false, 0, 0);
+
+      const resUniformLoc = gl.getUniformLocation(program, 'u_resolution');
+      const timeUniformLoc = gl.getUniformLocation(program, 'u_time');
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      let startTime = performance.now();
+      function render() {
+        const currentTime = (performance.now() - startTime) * 0.001;
+        gl.uniform2f(resUniformLoc, canvas.width, canvas.height);
+        gl.uniform1f(timeUniformLoc, currentTime);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    // 2. Snow Dropping from Above
+    (function () {
+      const snowCanvas = document.getElementById('snow-canvas');
+      const ctx = snowCanvas.getContext('2d');
+
+      let width = (snowCanvas.width = window.innerWidth);
+      let height = (snowCanvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = snowCanvas.width = window.innerWidth;
+        height = snowCanvas.height = window.innerHeight;
+      });
+
+      const particleCount = 75;
+      const particles = [];
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2.2 + 0.8,
+          density: Math.random() * particleCount,
+          speedY: Math.random() * 1.2 + 0.6,
+          speedX: Math.random() * 0.5 - 0.25,
+          opacity: Math.random() * 0.6 + 0.3
+        });
+      }
+
+      function renderSnow() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particleCount; i++) {
+          const p = particles[i];
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2, true);
+          ctx.fill();
+
+          p.y += p.speedY;
+          p.x += Math.sin(p.density) * 0.4 + p.speedX;
+          p.density += 0.01;
+
+          if (p.y > height) {
+            p.x = Math.random() * width;
+            p.y = -5;
+          }
+          if (p.x > width) p.x = 0;
+          if (p.x < 0) p.x = width;
+        }
+
+        requestAnimationFrame(renderSnow);
+      }
+
+      renderSnow();
+    })();
+  </script>
+</body>
+</html>
